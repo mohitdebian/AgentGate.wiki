@@ -6,12 +6,14 @@
 * **Architecture**
   * [[Architecture]]
   * [[Neural-Risk-Heads]]
+  * [[Architecture-Decision-Records]]
 
 * **Access Control**
   * [[Policy-Engine-Specification]]
 
-* **Integration**
+* **Integration & APIs**
   * [[Client-Integration-Guide]]
+  * [[API-Reference]]
 
 * **Operations**
   * [[Operations-and-Deployment]]
@@ -19,4 +21,3 @@
 ---
 
 * [GitHub Repository](https://github.com/mohitdebian/AgentGate)
-* [Main Documentation](https://github.com/mohitdebian/AgentGate/tree/main/docs)

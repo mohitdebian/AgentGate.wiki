@@ -17,12 +17,14 @@ This wiki provides comprehensive architecture specifications, integration guides
 ### 1. System Design & Architecture
 * [[Architecture]]: Technical specification of the Fastify reverse proxy, FastAPI decision server, PostgreSQL storage layer, and fail-closed runtime semantics.
 * [[Neural-Risk-Heads]]: Deep dive into the 4 calibrated classification heads (`untrusted_influence`, `goal_alignment`, `reversibility`, `external_send`) and latency budgets.
+* [[Architecture-Decision-Records]]: Formal Architecture Decision Records (ADRs 0001–0008) capturing immutable design principles and operational trade-offs.
 
 ### 2. Policy & Access Control
 * [[Policy-Engine-Specification]]: Complete DSL reference for `policy.yaml`, rule evaluation precedence (`deny > ask > allow`), and confidence thresholds.
 
-### 3. Integration & Deployment
-* [[Client-Integration-Guide]]: Step-by-step integration guides for Model Context Protocol (MCP) clients, Python (LangChain, CrewAI, AutoGen), and REST HTTP clients.
+### 3. Integration & APIs
+* [[Client-Integration-Guide]]: Step-by-step integration guides for Model Context Protocol (MCP) clients, Python (LangChain, CrewAI, AutoGen), Node.js / TypeScript, and REST.
+* [[API-Reference]]: Comprehensive REST API endpoint reference, request/response schemas, SSE event types, and telemetry metrics.
 * [[Operations-and-Deployment]]: Production deployment guidelines, Docker Compose configuration, environment variables, Prometheus metrics, and health probes.
 
 ---
