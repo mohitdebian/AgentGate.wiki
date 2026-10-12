@@ -84,3 +84,31 @@ When the proxy calls `POST /decide` on the decision service:
   "latency_ms": 32
 }
 ```
+
+---
+
+## Model Serving & Hugging Face Hub
+
+The decision service (`decision/src/app.py`) dynamically supports two operational environments:
+
+### 1. Zero-GPU Mode (Default Stub)
+When running without a GPU (or `USE_UNSLOTH=0`), the service starts instantly with a calibrated stub evaluator. It produces realistic probability vectors without downloading heavy weights or allocating VRAM, making it ideal for CI testing, rapid policy prototyping, and UI testing.
+
+### 2. GPU Production Mode (Hugging Face / Unsloth)
+When `USE_UNSLOTH=1` is set, the service loads the model into GPU memory (< 2 GB VRAM):
+```bash
+# Load directly from Hugging Face Hub or a local path
+export USE_UNSLOTH=1
+export DECISION_MODEL_PATH="mohitdebian/agentgate-qwen-0.8b"
+```
+
+### 3. Fine-Tuning & Publishing
+To train a custom adapter and upload it to Hugging Face:
+```bash
+# 1. Run local calibration training on GPU
+python decision/train_decision_model.py
+
+# 2. Upload to Hugging Face Hub in one command
+python decision/upload_to_hf.py --repo your-username/agentgate-qwen-0.8b
+```
+
