@@ -16,6 +16,17 @@ docker compose up -d
 docker compose ps
 ```
 
+### Model Weight Provisioning (Hugging Face Hub)
+
+In GPU environments, configure the `decision` service in `docker-compose.yml` or your `.env` file to pull weights dynamically from Hugging Face Hub:
+
+```env
+USE_UNSLOTH=1
+DECISION_MODEL_PATH=codeload/agentgate-qwen-0.8b
+```
+
+On initial startup, the container pulls the fine-tuned adapter checkpoint from `https://huggingface.co/codeload/agentgate-qwen-0.8b` and caches it into the local layer without needing external volume attachments.
+
 ### Resource Allocation Recommendations
 
 | Service | CPU (Min / Rec) | RAM (Min / Rec) | Storage |

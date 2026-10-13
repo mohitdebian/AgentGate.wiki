@@ -27,6 +27,9 @@ This wiki provides comprehensive architecture specifications, integration guides
 * [[API-Reference]]: Comprehensive REST API endpoint reference, request/response schemas, SSE event types, and telemetry metrics.
 * [[Operations-and-Deployment]]: Production deployment guidelines, Docker Compose configuration, environment variables, Prometheus metrics, and health probes.
 
+### 4. Machine Learning & Model Hub
+* **Hugging Face Model Hub**: Checkpoints, adapter weights, and model cards published at [`codeload/agentgate-qwen-0.8b`](https://huggingface.co/codeload/agentgate-qwen-0.8b).
+
 ---
 
 ## Key Architectural Principles

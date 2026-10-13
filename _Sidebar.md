@@ -21,3 +21,5 @@
 ---
 
 * [GitHub Repository](https://github.com/mohitdebian/AgentGate)
+* [Hugging Face Model](https://huggingface.co/codeload/agentgate-qwen-0.8b)
+* [Main Documentation](https://github.com/mohitdebian/AgentGate/tree/main/docs)

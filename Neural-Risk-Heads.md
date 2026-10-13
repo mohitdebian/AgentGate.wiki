@@ -80,7 +80,7 @@ When the proxy calls `POST /decide` on the decision service:
       "probabilities": { "yes": 0.02, "no": 0.98 }
     }
   },
-  "model_version": "unsloth/Qwen3.5-0.8B",
+  "model_version": "codeload/agentgate-qwen-0.8b",
   "latency_ms": 32
 }
 ```
@@ -89,26 +89,43 @@ When the proxy calls `POST /decide` on the decision service:
 
 ## Model Serving & Hugging Face Hub
 
-The decision service (`decision/src/app.py`) dynamically supports two operational environments:
+The official fine-tuned weights, LoRA adapters, and calibrated Clef heads are published on Hugging Face Hub:
+
+* **Repository**: [`codeload/agentgate-qwen-0.8b`](https://huggingface.co/codeload/agentgate-qwen-0.8b)
+* **Base Architecture**: `unsloth/Qwen3.5-0.8B` (4-bit LoRA + Cloudflare Clef Joint Schema Head)
+* **Serving Memory**: < 1.8 GB VRAM (operates within 4GB consumer GPUs such as NVIDIA RTX 2050)
+* **Inference Overhead**: Single forward pass (<38ms p95), **0 MB KV-cache allocation**
 
 ### 1. Zero-GPU Mode (Default Stub)
 When running without a GPU (or `USE_UNSLOTH=0`), the service starts instantly with a calibrated stub evaluator. It produces realistic probability vectors without downloading heavy weights or allocating VRAM, making it ideal for CI testing, rapid policy prototyping, and UI testing.
 
-### 2. GPU Production Mode (Hugging Face / Unsloth)
-When `USE_UNSLOTH=1` is set, the service loads the model into GPU memory (< 2 GB VRAM):
+### 2. GPU Production Mode (Hugging Face Hub)
+To run AgentGate against the hosted Hugging Face weights without manual file mounting:
 ```bash
-# Load directly from Hugging Face Hub or a local path
 export USE_UNSLOTH=1
-export DECISION_MODEL_PATH="mohitdebian/agentgate-qwen-0.8b"
+export DECISION_MODEL_PATH="codeload/agentgate-qwen-0.8b"
 ```
 
-### 3. Fine-Tuning & Publishing
+### 3. Standalone Python Inference
+```python
+from unsloth import FastDecisionModel
+
+model, tokenizer = FastDecisionModel.from_pretrained(
+    "codeload/agentgate-qwen-0.8b",
+    max_seq_length=2048,
+    load_in_4bit=True,
+)
+FastDecisionModel.for_inference(model)
+```
+
+### 4. Fine-Tuning & Publishing
 To train a custom adapter and upload it to Hugging Face:
 ```bash
 # 1. Run local calibration training on GPU
 python decision/train_decision_model.py
 
 # 2. Upload to Hugging Face Hub in one command
-python decision/upload_to_hf.py --repo your-username/agentgate-qwen-0.8b
+python decision/upload_to_hf.py --repo codeload/agentgate-qwen-0.8b
 ```
+
 
